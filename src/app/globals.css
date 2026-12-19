@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-size: 16px;
+  }
+
+  html[data-text-size="large"] {
+    font-size: 18px;
+  }
+
+  html[data-text-size="xl"] {
+    font-size: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    background-image: radial-gradient(
+      ellipse 80% 45% at 50% -10%,
+      rgba(245, 233, 222, 0.65),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  @media screen {
+    html[data-theme="evening"] body {
+      background-color: #1c1a18;
+      color: #efeae2;
+      background-image: radial-gradient(
+        ellipse 80% 45% at 50% -10%,
+        rgba(62, 50, 40, 0.55),
+        transparent 70%
+      );
+    }
+
+    html[data-theme="evening"] .bg-surface,
+    html[data-theme="evening"] .bg-surface\/90 {
+      background-color: #262320 !important;
+    }
+
+    html[data-theme="evening"] .bg-canvas,
+    html[data-theme="evening"] .bg-canvas\/70,
+    html[data-theme="evening"] .bg-canvas\/60 {
+      background-color: #1f1d1a !important;
+    }
+
+    html[data-theme="evening"] .bg-surface-muted,
+    html[data-theme="evening"] .bg-surface-muted\/60 {
+      background-color: #302c28 !important;
+    }
+
+    html[data-theme="evening"] .bg-warm-50,
+    html[data-theme="evening"] .bg-warm-50\/80,
+    html[data-theme="evening"] .bg-warm-50\/75,
+    html[data-theme="evening"] .bg-warm-50\/70,
+    html[data-theme="evening"] .bg-warm-100 {
+      background-color: #2e2721 !important;
+    }
+
+    html[data-theme="evening"] .bg-brand-50,
+    html[data-theme="evening"] .bg-brand-50\/20,
+    html[data-theme="evening"] .bg-brand-50\/40,
+    html[data-theme="evening"] .bg-brand-50\/50,
+    html[data-theme="evening"] .bg-brand-50\/60 {
+      background-color: #20312b !important;
+    }
+
+    html[data-theme="evening"] .bg-brand-200 {
+      background-color: #345247 !important;
+    }
+
+    html[data-theme="evening"] .hover\:bg-brand-50:hover,
+    html[data-theme="evening"] .hover\:bg-brand-50\/50:hover,
+    html[data-theme="evening"] .hover\:bg-brand-50\/60:hover,
+    html[data-theme="evening"] .hover\:bg-brand-100:hover {
+      background-color: #273e36 !important;
+    }
+
+    html[data-theme="evening"] .hover\:bg-warm-50:hover,
+    html[data-theme="evening"] .hover\:bg-warm-50\/70:hover,
+    html[data-theme="evening"] .hover\:bg-surface-muted:hover {
+      background-color: #362e27 !important;
+    }
+
+    html[data-theme="evening"] .text-ink,
+    html[data-theme="evening"] .text-warm-900,
+    html[data-theme="evening"] .text-warm-800,
+    html[data-theme="evening"] .text-brand-900,
+    html[data-theme="evening"] .text-brand-800 {
+      color: #efeae2 !important;
+    }
+
+    html[data-theme="evening"] .text-ink-muted {
+      color: #c1b8ad !important;
+    }
+
+    html[data-theme="evening"] .text-brand-700,
+    html[data-theme="evening"] .text-brand-600 {
+      color: #8cc4b0 !important;
+    }
+
+    html[data-theme="evening"] .text-warm-600 {
+      color: #d6b292 !important;
+    }
+
+    html[data-theme="evening"] .border-border,
+    html[data-theme="evening"] .border-border\/80,
+    html[data-theme="evening"] .border-border\/70,
+    html[data-theme="evening"] .border-warm-200,
+    html[data-theme="evening"] .border-brand-200 {
+      border-color: #3d3732 !important;
+    }
+
+    html[data-theme="evening"] .from-surface.via-surface.to-warm-50 {
+      background-image: linear-gradient(135deg, #262320 0%, #262320 65%, #302821 100%) !important;
+    }
+
+    html[data-theme="evening"] .biophilic-glow {
+      opacity: 0.25;
+    }
+
+    html[data-theme="evening"] .target-highlight {
+      animation: pulseHighlightEvening 2.2s ease-out;
+    }
+  }
+
+  ::selection {
+    background-color: #daeae4;
+    color: #18312a;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #2c2825 !important;
+  }
+
+  body.print-checklist-only #support-page-stack > *:not(#visit-brief-section) {
+    display: none !important;
+  }
+
+  body.print-triage-only #support-page-stack > *:not(#urgent-triage) {
+    display: none !important;
+  }
+
+  body.print-factsheet-only #share-page-stack > *:not(#active-fact-sheet) {
+    display: none !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border-color: #e4dbd0 !important;
+    break-inside: avoid;
+  }
+}
+
+.target-highlight {
+  animation: pulseHighlight 2.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target-highlight,
+  html[data-theme="evening"] .target-highlight {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(49, 100, 83, 0.45);
+  }
+}
+
+@keyframes pulseHighlight {
+  0% {
+    box-shadow: 0 0 0 4px rgba(49, 100, 83, 0.3);
+    background-color: #eff6f3;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(49, 100, 83, 0);
+  }
+}
+
+@keyframes pulseHighlightEvening {
+  0% {
+    box-shadow: 0 0 0 4px rgba(140, 196, 176, 0.4);
+    background-color: #253b34;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(140, 196, 176, 0);
+  }
+}
