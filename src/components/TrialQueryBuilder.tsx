@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, ExternalLink, Search } from "lucide-react";
 import { BIOMARKERS, SUBTYPES } from "@/data/atlas";
 import { usePatientProfile } from "@/context/PatientProfileContext";
+import { useClipboard } from "@/hooks/useClipboard";
 
 const SUBTYPE_TOKENS: Record<string, string> = {
   "HR+ / HER2-": "HR-positive HER2-negative",
@@ -40,8 +41,7 @@ export function TrialQueryBuilder() {
   const [brainMets, setBrainMets] = useState(false);
   const [selectedBiomarkers, setSelectedBiomarkers] = useState<string[]>([]);
   const [country, setCountry] = useState("");
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
-  const copyTimerRef = useRef<number | null>(null);
+  const { status: copyStatus, copy } = useClipboard();
   const appliedProfileRef = useRef(false);
 
   useEffect(() => {
@@ -55,12 +55,6 @@ export function TrialQueryBuilder() {
       }
     }
   }, [hydrated, profile.subtype, profile.biomarkers]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-    };
-  }, []);
 
   const toggleBiomarker = (marker: string) => {
     setSelectedBiomarkers((prev) =>
@@ -101,15 +95,8 @@ export function TrialQueryBuilder() {
     ].join("\n");
   }, [subtype, line, selectedBiomarkers, brainMets, country, clinicalTrialsUrl]);
 
-  const copySummary = async () => {
-    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("error");
-    }
-    copyTimerRef.current = window.setTimeout(() => setCopyStatus("idle"), 2400);
+  const copySummary = () => {
+    copy(summaryText);
   };
 
   return (
@@ -243,7 +230,7 @@ export function TrialQueryBuilder() {
         <button
           type="button"
           onClick={copySummary}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border bg-surface hover:bg-brand-50 text-ink text-sm font-semibold transition-colors ml-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border bg-surface hover:bg-brand-50 text-ink text-sm font-semibold transition-colors ms-auto"
         >
           {copyStatus === "copied" ? (
             <>

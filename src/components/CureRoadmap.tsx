@@ -74,8 +74,17 @@ export function CureRoadmap() {
     <section
       id="cure-roadmap"
       className="scroll-mt-24 space-y-6"
-      aria-label="Six-step cure roadmap"
+      aria-label="Six-step research directions"
     >
+      <div
+        role="note"
+        className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 leading-relaxed"
+      >
+        <strong>Important:</strong> The milestones below represent active
+        research directions, not guaranteed outcomes. Timelines are speculative
+        and subject to change. Discuss any findings with your oncology team.
+      </div>
+
       <div className="bg-surface border border-border rounded-2xl p-4 sm:p-5 shadow-soft no-print">
         <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-3">
           The Six-Step Arc at a Glance
@@ -105,7 +114,7 @@ export function CureRoadmap() {
       <div className="relative">
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute left-6 top-8 bottom-8 w-px bg-brand-200"
+          className="hidden sm:block absolute start-6 top-8 bottom-8 w-px bg-brand-200"
         />
         <ol className="relative space-y-5">
 
@@ -122,11 +131,11 @@ export function CureRoadmap() {
             <li
               key={milestone.id}
               id={elementId}
-              className="scroll-mt-24 relative sm:pl-16"
+              className="scroll-mt-24 relative sm:ps-16"
             >
               <div
                 aria-hidden="true"
-                className="hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-full bg-brand-50 border-2 border-brand-200 text-brand-700 font-serif text-lg font-bold items-center justify-center shadow-soft"
+                className="hidden sm:flex absolute start-0 top-6 w-12 h-12 rounded-full bg-brand-50 border-2 border-brand-200 text-brand-700 font-serif text-lg font-bold items-center justify-center shadow-soft"
               >
                 {milestone.stepNumber}
               </div>

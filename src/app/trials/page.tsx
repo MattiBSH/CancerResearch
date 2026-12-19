@@ -6,6 +6,8 @@ import { TreatmentTimeline } from "@/components/TreatmentTimeline";
 import { DeepDiveToggle } from "@/components/DeepDiveToggle";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Trials & Therapies | MBC Atlas",
   description: "Explore when Stage 4 breast cancer treatments began, compare landmark trials, and search approved drugs and investigational modalities at your own pace.",

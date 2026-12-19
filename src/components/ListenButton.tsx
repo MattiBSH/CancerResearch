@@ -28,6 +28,7 @@ export function ListenButton({
 }: ListenButtonProps) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [langUnavailable, setLangUnavailable] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
@@ -71,7 +72,21 @@ export function ListenButton({
 
     const utterance = new SpeechSynthesisUtterance(trimmed);
     utterance.rate = 0.94;
-    utterance.lang = SPEECH_LANG_MAP[lang] || lang || "en-US";
+
+    const desiredLang = SPEECH_LANG_MAP[lang] || lang || "en-US";
+    const voices = synth.getVoices();
+    const langPrefix = desiredLang.split("-")[0].toLowerCase();
+    const hasVoice =
+      voices.length === 0 ||
+      voices.some((v) => v.lang.toLowerCase().startsWith(langPrefix));
+
+    if (!hasVoice) {
+      setLangUnavailable(true);
+      setTimeout(() => setLangUnavailable(false), 3000);
+      utterance.lang = "en-US";
+    } else {
+      utterance.lang = desiredLang;
+    }
 
     utterance.onend = () => {
       if (utteranceRef.current === utterance) {
@@ -93,19 +108,29 @@ export function ListenButton({
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleToggle}
-      aria-pressed={speaking}
-      aria-label={speaking ? "Stop reading aloud" : label}
-      className={`no-print inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-brand-700 transition-colors hover:bg-warm-50 ${className}`.trim()}
-    >
-      {speaking ? (
-        <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-      ) : (
-        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+    <span className="inline-flex items-center gap-2">
+      <button
+        type="button"
+        onClick={handleToggle}
+        aria-pressed={speaking}
+        aria-label={speaking ? "Stop reading aloud" : label}
+        className={`no-print inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-brand-700 transition-colors hover:bg-warm-50 ${className}`.trim()}
+      >
+        {speaking ? (
+          <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+        ) : (
+          <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+        <span>{speaking ? "Stop" : label}</span>
+      </button>
+      {langUnavailable && (
+        <span
+          role="status"
+          className="text-xs text-ink-muted animate-pulse"
+        >
+          Language not available; using English.
+        </span>
       )}
-      <span>{speaking ? "Stop" : label}</span>
-    </button>
+    </span>
   );
 }

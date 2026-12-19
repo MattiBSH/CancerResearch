@@ -3,7 +3,14 @@
 import { useState } from "react";
 import { ChevronDown, Clock } from "lucide-react";
 
-const TIMELINE_ITEMS = [
+interface TimelineEntry {
+  year: string;
+  label: string;
+  status: string;
+  projected?: boolean;
+}
+
+const TIMELINE_ITEMS: TimelineEntry[] = [
   { year: "1986", label: "TIL cell therapy first human trials (NCI)", status: "Still advancing" },
   { year: "1992", label: "Trastuzumab first tested in HER2+ breast cancer (approved 1998)", status: "Foundation" },
   { year: "2007", label: "Palbociclib first-in-human CDK4/6 trial (approved 2015)", status: "Approved" },
@@ -15,8 +22,8 @@ const TIMELINE_ITEMS = [
   { year: "2015", label: "T-DXd (Enhertu) first-in-human trial (approved 2019)", status: "Approved" },
   { year: "2016", label: "Elacestrant & inavolisib enter early human trials", status: "Approved" },
   { year: "2018", label: "Dato-DXd & camizestrant first human trials", status: "Approved / Trial" },
-  { year: "2019", label: "PROTAC degraders (vepdegestrant class) enter human trials", status: "Approved 2026" },
-  { year: "2026", label: "STOP-HER2 tests safely stopping therapy in long-term responders", status: "New milestone" },
+  { year: "2019", label: "PROTAC degraders (vepdegestrant class) enter human trials", status: "Approved 2026", projected: true },
+  { year: "2026", label: "STOP-HER2 tests safely stopping therapy in long-term responders", status: "New milestone", projected: true },
 ];
 
 export function TreatmentTimeline() {
@@ -57,11 +64,17 @@ export function TreatmentTimeline() {
       {open && (
         <ol
           id="treatment-timeline-list"
-          className="mt-6 border-l-2 border-brand-200 pl-5 space-y-4"
+          className="mt-6 border-s-2 border-brand-200 ps-5 space-y-4"
         >
           {TIMELINE_ITEMS.map((item) => (
             <li key={item.year} className="relative">
-              <span className="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-brand-600 border-2 border-surface" />
+              <span
+                className={`absolute -start-[27px] top-1.5 w-3 h-3 rounded-full border-2 border-surface ${
+                  item.projected
+                    ? "bg-amber-500 ring-2 ring-amber-200"
+                    : "bg-brand-600"
+                }`}
+              />
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="font-serif font-bold text-brand-700 text-base">
                   {item.year}
@@ -70,6 +83,11 @@ export function TreatmentTimeline() {
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface border border-border text-ink-muted">
                   {item.status}
                 </span>
+                {item.projected && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800">
+                    Projected
+                  </span>
+                )}
               </div>
             </li>
           ))}

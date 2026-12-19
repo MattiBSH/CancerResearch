@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { BIOMARKERS } from "@/data/atlas";
 import { Check, Dna, Sparkles } from "lucide-react";
 import { useHashHighlight } from "@/hooks/useHashHighlight";
 import { usePatientProfile } from "@/context/PatientProfileContext";
+import { useToast } from "@/hooks/useToast";
 
 const SUBTYPE_LINKS: Record<string, string> = {
   "HR+ / HER2-": "/subtypes?selected=hr-pos",
@@ -25,15 +26,8 @@ export function BiomarkerMatcher() {
   const { addBiomarkers } = usePatientProfile();
   const [category, setCategory] = useState("All");
   const [selectedMarkers, setSelectedMarkers] = useState<string[]>([]);
-  const [addedToast, setAddedToast] = useState(false);
-  const toastTimerRef = useRef<number | null>(null);
+  const { visible: addedToast, show: showAddedToast } = useToast();
   const highlightedId = useHashHighlight("bio-", () => setCategory("All"));
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
 
   const visible = useMemo(() => {
     if (category === "All") return BIOMARKERS;
@@ -113,9 +107,20 @@ export function BiomarkerMatcher() {
                 </span>
               ))}
             </div>
-            <p className="mt-2.5 text-xs text-ink-muted">
-              Educational reference only. Actual eligibility depends on exact IHC/ISH score, prior lines, mutation variant, organ function, and physician guidance.
-            </p>
+            <div
+              role="note"
+              className="mt-3 rounded-lg border-2 border-amber-300 bg-amber-50 px-4 py-3"
+            >
+              <p className="text-sm font-semibold text-amber-900">
+                Educational reference only.
+              </p>
+              <p className="text-sm text-amber-800 mt-1">
+                Actual eligibility depends on exact IHC/ISH score, prior lines, mutation variant, organ function, and physician guidance.
+              </p>
+              <p className="text-sm text-amber-800 mt-1">
+                Biomarker presence alone does not guarantee trial eligibility. Always discuss with your oncology team.
+              </p>
+            </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -124,9 +129,7 @@ export function BiomarkerMatcher() {
                     selectedMarkers.includes(b.id)
                   ).map((b) => b.marker);
                   addBiomarkers(labels);
-                  setAddedToast(true);
-                  if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
-                  toastTimerRef.current = window.setTimeout(() => setAddedToast(false), 2000);
+                  showAddedToast();
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold"
               >

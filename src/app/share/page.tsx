@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { FactSheetPrinter } from "@/components/FactSheetPrinter";
-import { MultilingualStarter } from "@/components/MultilingualStarter";
+import {
+  MultilingualStarter,
+  MULTILINGUAL_GUIDE_COUNT,
+} from "@/components/MultilingualStarter";
 import { ShareSnippets } from "@/components/ShareSnippets";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Share & Spread Clear Knowledge | MBC Atlas",
@@ -29,7 +34,7 @@ export default function SharePage() {
               href="#multilingual-guides"
               className="px-3.5 py-1.5 rounded-full border border-border bg-surface text-xs font-semibold text-ink hover:bg-brand-50 transition-colors"
             >
-              Multilingual Guides (8 Languages)
+              Multilingual Guides ({MULTILINGUAL_GUIDE_COUNT} Languages)
             </a>
             <a
               href="#share-snippets"

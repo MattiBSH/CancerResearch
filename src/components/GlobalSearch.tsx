@@ -183,7 +183,7 @@ export function GlobalSearch({
       items.push({
         id: `rm-${m.id}`,
         title: `Step ${m.stepNumber}: ${m.title}`,
-        section: "Cure Roadmap",
+        section: "Research Directions",
         snippet: `${m.plainSummary} ${m.solvedToday}`,
         href: `/roadmap#roadmap-${m.id}`,
       });

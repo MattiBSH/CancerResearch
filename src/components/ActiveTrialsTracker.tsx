@@ -159,7 +159,7 @@ export function ActiveTrialsTracker() {
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2"
+            className="w-4 h-4 text-ink-muted absolute start-3 top-1/2 -translate-y-1/2"
           />
           <input
             type="search"
@@ -167,7 +167,7 @@ export function ActiveTrialsTracker() {
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search trials by name, NCT ID, subtype, or focus"
             placeholder="Search by trial name, NCT ID, subtype, or mechanism (e.g., NCT05721248, STOP-HER2, ctDNA, TIL)..."
-            className="w-full rounded-xl border border-border bg-canvas pl-9 pr-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
+            className="w-full rounded-xl border border-border bg-canvas ps-9 pe-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
           />
         </div>
 

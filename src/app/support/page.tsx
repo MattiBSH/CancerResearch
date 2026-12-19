@@ -6,6 +6,8 @@ import { DeepDiveToggle } from "@/components/DeepDiveToggle";
 import { GroundingBreathingCard } from "@/components/GroundingBreathingCard";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Checklist & Supportive Care | MBC Atlas",
   description: "Printable oncology visit brief, calm urgent symptom guide, optional myths and side-effect references, and daily-living support.",

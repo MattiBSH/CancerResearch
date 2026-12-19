@@ -3,6 +3,8 @@ import { PathologyDecoder } from "@/components/PathologyDecoder";
 import { DeepDiveToggle } from "@/components/DeepDiveToggle";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Biomarkers & Precision Testing | MBC Atlas",
   description: "Decode pathology and NGS reports in calm, plain language with optional deep dives into biomarkers and liquid biopsies.",
@@ -33,7 +35,7 @@ export default function BiomarkersPage() {
       >
         <section className="bg-surface border border-border rounded-2xl p-6 shadow-soft print-card">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-start text-sm">
               <thead className="bg-surface-muted text-ink-muted text-xs uppercase tracking-wider">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Feature</th>

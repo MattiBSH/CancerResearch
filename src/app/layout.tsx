@@ -17,13 +17,13 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: {
-    default: "MBC Atlas: Stage 4 Breast Cancer Learning Guide & Cure Roadmap",
+    default: "MBC Atlas: Stage 4 Breast Cancer Learning Guide & Research Directions",
     template: "%s",
   },
   description:
     "A calm, evidence-grounded guide compiling Stage 4 (metastatic) breast cancer subtypes, treatments, 24 verified frontier papers, active NCT trials, printable fact sheets, and ways to help move research forward.",
   openGraph: {
-    title: "MBC Atlas: Stage 4 Breast Cancer Learning Guide & Cure Roadmap",
+    title: "MBC Atlas: Stage 4 Breast Cancer Learning Guide & Research Directions",
     description:
       "Clear science, verified PubMed and ClinicalTrials.gov references, printable 1-page handouts, and supportive tools built for patients, families, and researchers.",
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MBC Atlas: Stage 4 Breast Cancer Learning Guide & Cure Roadmap",
+    title: "MBC Atlas: Stage 4 Breast Cancer Learning Guide & Research Directions",
     description:
       "Calm, verified Stage 4 breast cancer research, treatments, active NCT trials, and shareable plain-language fact sheets.",
   },

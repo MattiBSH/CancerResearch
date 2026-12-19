@@ -118,7 +118,7 @@ export function TrialComparison() {
 
       <div className="bg-surface border border-border rounded-2xl shadow-sm overflow-hidden print-card">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="bg-surface-muted text-ink-muted text-xs uppercase tracking-wider">
               <tr>
                 <th className="px-4 py-3 font-semibold">Trial</th>

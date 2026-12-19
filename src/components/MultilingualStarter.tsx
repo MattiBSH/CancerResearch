@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, CheckCircle2, Copy, Globe } from "lucide-react";
 import { MULTILINGUAL_STARTERS } from "@/data/shareAndAction";
 import { DICTIONARIES, LOCALE_ORDER } from "@/i18n";
 import { useLanguage } from "@/context/LanguageContext";
+import { useClipboard } from "@/hooks/useClipboard";
+
+/** Total number of multilingual starter guides available. */
+export const MULTILINGUAL_GUIDE_COUNT =
+  LOCALE_ORDER.length +
+  (MULTILINGUAL_STARTERS.some((g) => g.code === "da") ? 1 : 0);
 
 interface StarterGuideView {
   code: string;
@@ -20,20 +26,11 @@ interface StarterGuideView {
 export function MultilingualStarter() {
   const { locale } = useLanguage();
   const [selectedCode, setSelectedCode] = useState<string>(locale);
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
-  const copyTimerRef = useRef<number | null>(null);
+  const { status: copyStatus, copy } = useClipboard();
 
   useEffect(() => {
     setSelectedCode(locale);
   }, [locale]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
 
   const guides = useMemo<StarterGuideView[]>(() => {
     const topFive: StarterGuideView[] = LOCALE_ORDER.map((code) => {
@@ -68,12 +65,7 @@ export function MultilingualStarter() {
   const current =
     guides.find((guide) => guide.code === selectedCode) ?? guides[0];
 
-  const handleCopy = async () => {
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = null;
-    }
-
+  const handleCopy = () => {
     const plainText = [
       current.headline,
       "",
@@ -87,24 +79,7 @@ export function MultilingualStarter() {
       current.disclaimer,
     ].join("\n");
 
-    try {
-      if (
-        typeof navigator === "undefined" ||
-        !navigator.clipboard ||
-        typeof navigator.clipboard.writeText !== "function"
-      ) {
-        throw new Error("Clipboard API unavailable");
-      }
-      await navigator.clipboard.writeText(plainText);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("error");
-    }
-
-    copyTimerRef.current = window.setTimeout(() => {
-      copyTimerRef.current = null;
-      setCopyStatus("idle");
-    }, 2400);
+    copy(plainText);
   };
 
   return (
@@ -115,7 +90,7 @@ export function MultilingualStarter() {
             Multilingual Starter Guides
           </p>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">
-            8 Languages: Global Top 5, Français, Italiano &amp; Dansk
+            {MULTILINGUAL_GUIDE_COUNT} Languages: Global Top 5, Français, Italiano &amp; Dansk
           </h2>
           <p className="text-sm text-ink-muted mt-1 max-w-2xl leading-relaxed">
             Switch between English, 中文, हिन्दी, Español, العربية, Français, Italiano, and Dansk to read or copy a calm starting overview.
@@ -137,7 +112,6 @@ export function MultilingualStarter() {
                 aria-pressed={active}
                 onClick={() => {
                   setSelectedCode(guide.code);
-                  setCopyStatus("idle");
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                   active

@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { SubtypeExplorer } from "@/components/SubtypeExplorer";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Subtypes & Sequencing | MBC Atlas",
   description: "Explore standard-of-care sequencing and cure-research outlook for HR+/HER2-, HER2+, HER2-low/ultralow, and TNBC.",

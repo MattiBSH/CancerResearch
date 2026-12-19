@@ -7,6 +7,8 @@ import { DeepDiveToggle } from "@/components/DeepDiveToggle";
 import { ListenButton } from "@/components/ListenButton";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Cure Research & Biology | MBC Atlas",
   description: "Explore five active pathways toward durable remission, with optional deep dives into organ sites, scans, and metastasis biology.",

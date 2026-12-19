@@ -38,7 +38,7 @@ export function MythsAccordion() {
                 aria-expanded={isOpen}
                 aria-controls={`myth-panel-${item.id}`}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-brand-50/40 transition-colors"
+                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-start hover:bg-brand-50/40 transition-colors"
               >
                 <span className="font-semibold text-sm sm:text-base text-ink">
                   {item.myth}

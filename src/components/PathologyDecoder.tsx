@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, FileText, Sparkles } from "lucide-react";
 import { usePatientProfile } from "@/context/PatientProfileContext";
+import { useToast } from "@/hooks/useToast";
 
 const WIZARD_MANAGED_MARKERS = [
   "ER / PR",
@@ -52,14 +53,7 @@ export function PathologyDecoder() {
   const [erPr, setErPr] = useState<"pos" | "neg">("pos");
   const [her2, setHer2] = useState<"pos" | "low" | "ultralow" | "zero">("low");
   const [mutations, setMutations] = useState<string[]>([]);
-  const [savedToast, setSavedToast] = useState(false);
-  const toastTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+  const { visible: savedToast, show: showSavedToast } = useToast(2200);
 
   const toggleMutation = (m: string) => {
     setMutations((prev) =>
@@ -97,9 +91,7 @@ export function PathologyDecoder() {
       subtype: classification.label,
       biomarkers: nextBiomarkers,
     });
-    setSavedToast(true);
-    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setSavedToast(false), 2200);
+    showSavedToast();
   };
 
   return (
@@ -198,7 +190,7 @@ export function PathologyDecoder() {
               Classification:{" "}
               <span className="text-brand-700">{classification.label}</span>
               {(her2 === "low" || her2 === "ultralow") && (
-                <span className="ml-2 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-semibold">
+                <span className="ms-2 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-semibold">
                   {her2 === "low" ? "HER2-Low Eligible" : "HER2-Ultralow Eligible"}
                 </span>
               )}

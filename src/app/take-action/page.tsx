@@ -4,6 +4,8 @@ import { ArrowRight, FlaskConical, HeartHandshake, Share2 } from "lucide-react";
 import { TakeActionDirectory } from "@/components/TakeActionDirectory";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Take Action & Support Research | MBC Atlas",
   description:
@@ -16,7 +18,7 @@ const INTRO_ACTIONS = [
     description:
       "Clinical trials and patient-powered registries turn everyday experience into better medicines faster. Both people living with breast cancer and healthy volunteers can take part.",
     href: "/roadmap",
-    cta: "Explore the Cure Roadmap",
+    cta: "Explore Research Directions",
     icon: FlaskConical,
   },
   {

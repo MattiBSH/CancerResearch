@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy, FileText, Printer } from "lucide-react";
 import { FACT_SHEETS } from "@/data/shareAndAction";
 import { useHashHighlight } from "@/hooks/useHashHighlight";
+import { useClipboard } from "@/hooks/useClipboard";
 
 export function FactSheetPrinter() {
   const [selectedId, setSelectedId] = useState(FACT_SHEETS[0].id);
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+  const { status: copyStatus, copy } = useClipboard(2600);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const copyTimerRef = useRef<number | null>(null);
 
   useHashHighlight("factsheet-", (fullId) => {
     const id = fullId.slice("factsheet-".length);
@@ -20,9 +20,6 @@ export function FactSheetPrinter() {
 
   useEffect(() => {
     return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
       document.body.classList.remove("print-factsheet-only");
     };
   }, []);
@@ -32,13 +29,9 @@ export function FactSheetPrinter() {
 
   const selectSheet = (id: string, focusIndex?: number) => {
     setSelectedId(id);
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = null;
-    }
-    setCopyStatus("idle");
     if (typeof focusIndex === "number") {
-      tabRefs.current[focusIndex]?.focus();
+      const clampedIndex = Math.max(0, Math.min(focusIndex, tabRefs.current.length - 1));
+      tabRefs.current[clampedIndex]?.focus();
     }
   };
 
@@ -82,30 +75,8 @@ export function FactSheetPrinter() {
     return lines.join("\n");
   };
 
-  const handleCopyPlainText = async () => {
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = null;
-    }
-
-    try {
-      if (
-        typeof navigator === "undefined" ||
-        !navigator.clipboard ||
-        typeof navigator.clipboard.writeText !== "function"
-      ) {
-        throw new Error("Clipboard API unavailable");
-      }
-      await navigator.clipboard.writeText(buildPlainText());
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("error");
-    }
-
-    copyTimerRef.current = window.setTimeout(() => {
-      copyTimerRef.current = null;
-      setCopyStatus("idle");
-    }, 2600);
+  const handleCopyPlainText = () => {
+    copy(buildPlainText());
   };
 
   const handlePrintFactSheet = () => {
@@ -153,7 +124,7 @@ export function FactSheetPrinter() {
                 tabIndex={active ? 0 : -1}
                 onClick={() => selectSheet(sheet.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`text-left rounded-2xl border p-4 transition-colors ${
+                className={`text-start rounded-2xl border p-4 transition-colors ${
                   active
                     ? "bg-brand-50 border-brand-200 shadow-soft"
                     : "bg-surface border-border hover:bg-warm-50"

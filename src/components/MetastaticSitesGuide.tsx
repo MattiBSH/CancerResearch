@@ -32,7 +32,8 @@ export function MetastaticSitesGuide() {
       scroll: false,
     });
     if (typeof focusIndex === "number") {
-      tabRefs.current[focusIndex]?.focus();
+      const clampedIndex = Math.max(0, Math.min(focusIndex, tabRefs.current.length - 1));
+      tabRefs.current[clampedIndex]?.focus();
     }
   };
 
@@ -133,7 +134,7 @@ export function MetastaticSitesGuide() {
               <AlertTriangle className="w-3.5 h-3.5" />
               Red-Flag Symptoms (Report Promptly)
             </h4>
-            <ul className="space-y-1 text-xs text-rose-950 list-disc pl-4">
+            <ul className="space-y-1 text-xs text-rose-950 list-disc ps-4">
               {current.redFlags.map((flag) => (
                 <li key={flag}>{flag}</li>
               ))}

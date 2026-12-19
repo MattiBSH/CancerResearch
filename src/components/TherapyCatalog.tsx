@@ -70,14 +70,14 @@ export function TherapyCatalog() {
 
       <div className="bg-surface border border-border rounded-2xl p-4 flex flex-col md:flex-row gap-3 shadow-soft">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-muted absolute start-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Filter therapies by drug, year, target, trial, or subtype"
             placeholder="Filter by drug, origin year, target, or subtype..."
-            className="w-full rounded-xl border border-border bg-canvas pl-9 pr-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
+            className="w-full rounded-xl border border-border bg-canvas ps-9 pe-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
           />
         </div>
         <select

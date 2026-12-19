@@ -5,8 +5,10 @@ import { ListenButton } from "@/components/ListenButton";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 import { CURATIVE_TRIALS } from "@/data/roadmap";
 
+export const revalidate = 3600;
+
 export const metadata = {
-  title: "Cure Roadmap & Verified NCT Trials | MBC Atlas",
+  title: "Research Directions & Verified NCT Trials | MBC Atlas",
   description:
     "Explore the six-step scientific roadmap toward functional cure in Stage 4 breast cancer alongside 21 verified NCT clinical trials.",
 };
@@ -27,7 +29,7 @@ export default function RoadmapPage() {
               href="#cure-roadmap"
               className="px-3.5 py-1.5 rounded-full border border-border bg-surface text-xs font-semibold text-ink hover:border-brand-300 transition-colors"
             >
-              6-Step Cure Roadmap
+              6-Step Research Directions
             </a>
             <a
               href="#active-trials-tracker"

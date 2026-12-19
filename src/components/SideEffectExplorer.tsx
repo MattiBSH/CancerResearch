@@ -35,14 +35,14 @@ export function SideEffectExplorer() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-muted absolute start-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Filter side-effect guides by symptom or drug class"
             placeholder="Filter by symptom or drug..."
-            className="w-full rounded-lg border border-border bg-surface pl-9 pr-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
+            className="w-full rounded-lg border border-border bg-surface ps-9 pe-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
           />
         </div>
       </div>
@@ -69,7 +69,7 @@ export function SideEffectExplorer() {
                   <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                     Common Side Effects
                   </h4>
-                  <ul className="mt-1 list-disc pl-5 text-ink-muted space-y-0.5">
+                  <ul className="mt-1 list-disc ps-5 text-ink-muted space-y-0.5">
                     {guide.commonEffects.map((e) => (
                       <li key={e}>{e}</li>
                     ))}
@@ -80,7 +80,7 @@ export function SideEffectExplorer() {
                     <AlertTriangle className="w-3.5 h-3.5" />
                     Report Promptly
                   </h4>
-                  <ul className="mt-1 list-disc pl-5 text-rose-950 text-xs space-y-0.5">
+                  <ul className="mt-1 list-disc ps-5 text-rose-950 text-xs space-y-0.5">
                     {guide.urgentSigns.map((u) => (
                       <li key={u}>{u}</li>
                     ))}

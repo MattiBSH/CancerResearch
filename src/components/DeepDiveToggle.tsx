@@ -32,15 +32,13 @@ export function DeepDiveToggle({
         typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          const el = document.getElementById(targetId);
-          if (el) {
-            el.scrollIntoView({
-              behavior: prefersReduced ? "auto" : "smooth",
-              block: "start",
-            });
-          }
-        });
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({
+            behavior: prefersReduced ? "auto" : "smooth",
+            block: "start",
+          });
+        }
       });
     };
 

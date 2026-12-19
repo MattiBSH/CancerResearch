@@ -52,7 +52,7 @@ export function FrontierPapersLibrary() {
         paper.finding.toLowerCase().includes(q) ||
         paper.whyItMatters.toLowerCase().includes(q) ||
         paper.doi.toLowerCase().includes(q) ||
-        (paper.pmid ? paper.pmid.includes(q) : false)
+        (paper.pmid ? String(paper.pmid).includes(q) : false)
       );
     });
   }, [query, pillar]);
@@ -75,14 +75,14 @@ export function FrontierPapersLibrary() {
 
       <div className="bg-surface border border-border rounded-2xl p-4 shadow-soft space-y-3 no-print">
         <div className="relative">
-          <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-muted absolute start-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search papers by keyword, author, journal, or year"
             placeholder="Search by keyword, author, journal, or year (e.g., CLEVER, 2025, ESR1, CAR-T)..."
-            className="w-full rounded-xl border border-border bg-canvas pl-9 pr-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
+            className="w-full rounded-xl border border-border bg-canvas ps-9 pe-3 py-2 text-sm text-ink focus:outline-none focus:border-brand-600"
           />
         </div>
 

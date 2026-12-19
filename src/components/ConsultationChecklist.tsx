@@ -1,9 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Printer, RotateCcw } from "lucide-react";
+import { useEffect, useMemo } from "react";
+import { Check, Copy, Printer, RotateCcw, Star } from "lucide-react";
 import { BIOMARKERS, CONSULTATION_CHECKLIST, SUBTYPES } from "@/data/atlas";
 import { usePatientProfile } from "@/context/PatientProfileContext";
+import { useClipboard } from "@/hooks/useClipboard";
+
+/** Maps each known subtype shortName to the checklist item IDs most relevant to it. */
+const SUBTYPE_CHECKLIST_RELEVANCE: Record<string, string[]> = {
+  "HR+ / HER2-": ["c1", "c2", "c3", "c5", "c9", "c11"],
+  "HER2+": ["c1", "c7", "c8", "c9", "c10"],
+  "TNBC": ["c1", "c2", "c3", "c7", "c9"],
+  "HER2-Low / Ultralow": ["c1", "c2", "c9"],
+};
 
 export function ConsultationChecklist() {
   const {
@@ -15,12 +24,15 @@ export function ConsultationChecklist() {
     resetProfile,
   } = usePatientProfile();
 
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
-  const copyTimerRef = useRef<number | null>(null);
+  const { status: copyStatus, copy } = useClipboard();
+
+  const relevantIds = useMemo(() => {
+    if (!profile.subtype) return new Set<string>();
+    return new Set(SUBTYPE_CHECKLIST_RELEVANCE[profile.subtype] ?? []);
+  }, [profile.subtype]);
 
   useEffect(() => {
     return () => {
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
       document.body.classList.remove("print-checklist-only");
     };
   }, []);
@@ -46,15 +58,8 @@ export function ConsultationChecklist() {
     return lines.join("\n");
   };
 
-  const copyBrief = async () => {
-    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-    try {
-      await navigator.clipboard.writeText(buildBriefText());
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("error");
-    }
-    copyTimerRef.current = window.setTimeout(() => setCopyStatus("idle"), 2400);
+  const copyBrief = () => {
+    copy(buildBriefText());
   };
 
   const printBriefOnly = () => {
@@ -190,13 +195,30 @@ export function ConsultationChecklist() {
         />
       </div>
 
+      {profile.subtype && relevantIds.size > 0 && (
+        <div
+          role="note"
+          className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800"
+        >
+          <p className="font-semibold">
+            Showing emphasis for {profile.subtype}
+          </p>
+          <p className="mt-0.5 text-xs text-brand-700">
+            Items marked with a star are especially relevant to your selected subtype. All items remain important to review.
+          </p>
+        </div>
+      )}
+
       <div className="divide-y divide-border">
         {CONSULTATION_CHECKLIST.map((item) => {
           const isDone = Boolean(profile.checked[item.id]);
+          const isRelevant = relevantIds.has(item.id);
           return (
             <label
               key={item.id}
-              className="flex items-start gap-3.5 py-3.5 cursor-pointer group"
+              className={`flex items-start gap-3.5 py-3.5 cursor-pointer group ${
+                isRelevant ? "bg-brand-50/50 -mx-2 px-2 rounded-lg" : ""
+              }`}
             >
               <input
                 type="checkbox"
@@ -205,8 +227,16 @@ export function ConsultationChecklist() {
                 className="mt-1 h-4 w-4 rounded border-border text-brand-600 accent-brand-600 shrink-0"
               />
               <div className="min-w-0">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-brand-600">
-                  {item.category}
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600">
+                    {item.category}
+                  </span>
+                  {isRelevant && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 border border-amber-300 rounded-full px-2 py-0.5">
+                      <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                      Recommended for {profile.subtype}
+                    </span>
+                  )}
                 </div>
                 <p
                   className={`text-sm font-medium mt-0.5 ${

@@ -50,14 +50,14 @@ export function GlossaryExplorer() {
   return (
     <div className="space-y-4">
       <div className="relative max-w-md">
-        <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-ink-muted absolute start-3 top-1/2 -translate-y-1/2" />
         <input
           type="search"
           value={query}
           onChange={(e) => handleChange(e.target.value)}
           aria-label="Search glossary terms"
           placeholder="Search glossary terms (e.g., ctDNA, PROTAC, ILD)..."
-          className="w-full rounded-xl border border-border bg-surface pl-9 pr-3 py-2.5 text-sm text-ink focus:outline-none focus:border-brand-600"
+          className="w-full rounded-xl border border-border bg-surface ps-9 pe-3 py-2.5 text-sm text-ink focus:outline-none focus:border-brand-600"
         />
       </div>
 

@@ -4,6 +4,8 @@ import { GlossaryExplorer } from "@/components/GlossaryExplorer";
 import { LocalizedPageHeader } from "@/components/LocalizedPageHeader";
 import { GLOBAL_RESOURCES } from "@/data/atlas";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Glossary & Global Sources | MBC Atlas",
   description: "Plain-language metastatic breast cancer glossary and directory of global clinical trial registries and oncology guidelines.",

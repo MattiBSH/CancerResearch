@@ -30,7 +30,8 @@ export function SubtypeExplorer() {
     setOpenLines({ 0: true });
     router.replace(`/subtypes?selected=${encodeURIComponent(id)}`, { scroll: false });
     if (typeof focusIndex === "number") {
-      tabRefs.current[focusIndex]?.focus();
+      const clampedIndex = Math.max(0, Math.min(focusIndex, tabRefs.current.length - 1));
+      tabRefs.current[clampedIndex]?.focus();
     }
   };
 
@@ -155,7 +156,7 @@ export function SubtypeExplorer() {
                   onClick={() =>
                     setOpenLines((prev) => ({ ...prev, [idx]: !prev[idx] }))
                   }
-                  className="w-full p-5 flex items-start justify-between gap-3 text-left hover:bg-warm-50/70 transition-colors"
+                  className="w-full p-5 flex items-start justify-between gap-3 text-start hover:bg-warm-50/70 transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
@@ -174,7 +175,7 @@ export function SubtypeExplorer() {
                 </button>
                 <div
                   id={linePanelId}
-                  className={`px-5 pb-5 pl-[3.75rem] ${isOpen ? "block" : "hidden print:block"}`}
+                  className={`px-5 pb-5 ps-[3.75rem] ${isOpen ? "block" : "hidden print:block"}`}
                 >
                   <ul className="space-y-2">
                     {line.options.map((opt) => (

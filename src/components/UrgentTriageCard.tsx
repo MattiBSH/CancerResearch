@@ -6,7 +6,7 @@ import { AlertCircle, ClipboardList, PhoneCall, Printer } from "lucide-react";
 const TIERS = [
   {
     level: "Seek Immediate Care",
-    borderClass: "border-l-[#9b4b42]",
+    borderClass: "border-s-[#9b4b42]",
     headerClass: "text-[#7d3730] bg-[#f8eeec]",
     icon: AlertCircle,
     items: [
@@ -30,7 +30,7 @@ const TIERS = [
   },
   {
     level: "Call Your Clinic Same Day",
-    borderClass: "border-l-warm-600",
+    borderClass: "border-s-warm-600",
     headerClass: "text-warm-800 bg-warm-50",
     icon: PhoneCall,
     items: [
@@ -54,7 +54,7 @@ const TIERS = [
   },
   {
     level: "Note for Your Next Visit",
-    borderClass: "border-l-brand-600",
+    borderClass: "border-s-brand-600",
     headerClass: "text-brand-800 bg-brand-50",
     icon: ClipboardList,
     items: [
@@ -95,6 +95,18 @@ export function UrgentTriageCard() {
       id="urgent-triage"
       className="scroll-mt-24 bg-surface border border-border rounded-3xl p-6 sm:p-7 shadow-soft space-y-5 print-card"
     >
+      <div
+        role="alert"
+        aria-live="assertive"
+        className="rounded-xl border-2 border-red-400 bg-red-50 px-4 py-3 text-sm text-red-900 font-semibold leading-relaxed"
+      >
+        <span aria-hidden="true" className="me-1.5">&#9888;&#65039;</span>
+        If you are experiencing a medical emergency, call{" "}
+        <strong>911</strong> (US), <strong>112</strong> (EU), or your local
+        emergency number immediately. Do not rely on this guide for emergency
+        decisions.
+      </div>
+
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-serif text-2xl font-bold text-ink">
@@ -121,7 +133,7 @@ export function UrgentTriageCard() {
           return (
             <div
               key={tier.level}
-              className={`rounded-2xl border border-border border-l-4 ${tier.borderClass} bg-surface overflow-hidden flex flex-col`}
+              className={`rounded-2xl border border-border border-s-4 ${tier.borderClass} bg-surface overflow-hidden flex flex-col`}
             >
               <h3 className={`px-4 py-3 text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-b border-border/70 ${tier.headerClass}`}>
                 <Icon className="w-4 h-4 shrink-0" />
